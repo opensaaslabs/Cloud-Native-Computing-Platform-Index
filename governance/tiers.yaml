@@ -1,0 +1,60 @@
+apiVersion: platform-index.opensaaslabs.io/v1alpha1
+kind: PlatformTiers
+metadata:
+  name: cloud-native-computing-platform-tiers
+spec:
+  rule:
+    - no_fixed_size
+    - capability_defines_tier
+    - smallest_valid_platform_must_still_pass_eligibility
+
+  tiers:
+    tiny:
+      description: smallest eligible platform
+      baseline:
+        nodes: 1
+        runtime: container_runtime_required
+        kubernetes: optional_if_declared_alternative_exists
+        declarative_config: required
+        identity_access: required
+        observability: required
+        audit_evidence: required
+        install_upgrade_path: required
+
+    small:
+      description: small production platform
+      baseline:
+        nodes: 1_to_3
+        kubernetes: required_or_equivalent_declared
+        ingress: required
+        storage: required
+        backup_restore: required
+        policy: required
+        monitoring: required
+
+    standard:
+      description: normal enterprise platform
+      baseline:
+        multi_node: required
+        high_availability: expected
+        policy_engine: required
+        secrets_management: required
+        ci_cd: required
+        audit_export: required
+        upgrade_strategy: required
+
+    advanced:
+      description: mature governed platform
+      baseline:
+        multi_cluster: supported
+        multi_tenant: supported
+        cost_governance: supported
+        compliance_evidence: supported
+        supply_chain_security: supported
+        disaster_recovery: supported
+
+  invariant:
+    - tiny_can_be_eligible
+    - large_can_be_ineligible
+    - size_is_not_score
+    - capability_is_score
