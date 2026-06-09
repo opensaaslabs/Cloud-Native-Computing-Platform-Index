@@ -1,0 +1,94 @@
+apiVersion: platform-index.opensaaslabs.io/v1alpha1
+kind: EligibilityCriteria
+metadata:
+  name: cloud-native-computing-platform-eligibility
+spec:
+  purpose:
+    - define mandatory eligibility checks before platform scoring
+    - prevent unqualified platforms from entering the index
+    - separate eligibility from maturity, compliance, and performance scoring
+
+  decision:
+    allowed:
+      - eligible
+      - ineligible
+      - needs-review
+
+  mandatory_criteria:
+    platform_identity:
+      required: true
+      checks:
+        - name
+        - owner
+        - repository_or_product_url
+        - license_or_commercial_terms
+        - release_channel
+
+    cloud_native_foundation:
+      required: true
+      checks:
+        - runs_on_linux
+        - supports_containers
+        - supports_kubernetes_or_declares_reason_not_applicable
+        - supports_declarative_configuration
+        - supports_api_driven_operations
+
+    operational_readiness:
+      required: true
+      checks:
+        - installable
+        - upgradeable
+        - observable
+        - recoverable
+        - documented
+
+    governance_readiness:
+      required: true
+      checks:
+        - identity_model_defined
+        - access_control_defined
+        - policy_model_defined
+        - audit_model_defined
+        - lifecycle_model_defined
+
+    security_readiness:
+      required: true
+      checks:
+        - secrets_handling_defined
+        - vulnerability_process_defined
+        - least_privilege_supported
+        - network_boundary_defined
+        - supply_chain_artifacts_available_or_declared
+
+    interoperability:
+      required: true
+      checks:
+        - open_api_or_cli_available
+        - export_or_backup_supported
+        - avoids_hard_lock_in_or_declares_lock_in_boundary
+        - integrates_with_external_systems
+
+    evidence:
+      required: true
+      checks:
+        - documentation_link
+        - source_or_artifact_link
+        - release_or_version_evidence
+        - deployment_or_runtime_evidence
+
+  automatic_rejection:
+    - no_public_or_private_evidence
+    - no_installation_path
+    - no_identity_or_access_model
+    - no_audit_or_observability_model
+    - intentionally_opaque_platform_claims
+
+  output:
+    type: eligibility_result
+    fields:
+      - status
+      - passed_checks
+      - failed_checks
+      - missing_evidence
+      - review_required
+      - notes
