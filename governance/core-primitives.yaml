@@ -1,0 +1,50 @@
+apiVersion: platform-index.opensaaslabs.io/v1alpha1
+kind: GovernanceCorePrimitives
+metadata:
+  name: cloud-native-computing-platform-governance-core
+spec:
+  position:
+    - not_kernel
+    - not_runtime
+    - mandatory_governance_core
+
+  rule:
+    - platform_size_is_not_fixed
+    - eligibility_is_mandatory
+    - scoring_starts_only_after_governance_core_passes
+
+  primitives:
+    identity:
+      purpose: know_who_or_what_is_acting
+      required: true
+      checks:
+        - actor_identity_defined
+        - organization_identity_defined
+        - platform_identity_defined
+        - service_or_agent_identity_defined
+
+    eligibility:
+      purpose: decide_whether_actor_platform_tool_or_agent_may_participate
+      required: true
+      checks:
+        - status_active
+        - ownership_clear
+        - minimum_controls_present
+        - required_evidence_present
+        - not_disqualified
+
+    evidence:
+      purpose: prove_claims_before_scoring
+      required: true
+      checks:
+        - documentation_evidence
+        - runtime_evidence
+        - release_evidence
+        - security_evidence
+        - audit_or_observability_evidence
+
+  invariant:
+    - no_identity_no_entry
+    - no_eligibility_no_scoring
+    - no_evidence_no_claim
+    - governance_core_precedes_maturity_score
